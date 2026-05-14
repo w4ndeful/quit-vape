@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: quitvape-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5433/quitvape
+    username: quitvape
+    password: quitvape
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-prod-this-is-a-very-long-development-only-secret-key}
+    expiration-minutes: 60
+  telegram:
+    bot-username: ${TG_BOT_USERNAME:quitvape_bot}
+    bot-token: ${TG_BOT_TOKEN:}
